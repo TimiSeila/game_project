@@ -487,6 +487,13 @@
                 }
             },
             {
+                "type": "toggle-button",
+                "location": {
+                    "x": 9,
+                    "y": 15
+                }
+            },
+            {
                 "type": "floor",
                 "location": {
                     "x": 15,
