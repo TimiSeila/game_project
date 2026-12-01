@@ -16,6 +16,8 @@ export class Player{
         this.right = false
         this.up = false
         this.isJumping = false
+        this.interact = false
+        this.color = controls.color ?? "white" // black or white, used for buttons and doors
 
         this.#addKeyboardListeners()
     }
@@ -31,6 +33,10 @@ export class Player{
                     break;
                 case this.controls.up:
                     this.up = true
+                    break;
+                case this.controls.interact:
+                    this.interact = true
+                    break;
             }
         })
 
@@ -44,28 +50,27 @@ export class Player{
                     break;
                 case this.controls.up:
                     this.up = false
+                    break;
+                case this.controls.interact:
+                    this.interact = false
+                    break;
             }
         })
     }
 
     draw(){
-        if(this.speedX < 0){
-            this.ctx.fillStyle = "blue"
-        }
-        if(this.speedX > 0){
-            this.ctx.fillStyle = "red"
-        }
-        if(this.speedX == 0){
-            this.ctx.fillStyle = "green"
-        }
+        this.ctx.fillStyle = this.color
         this.ctx.fillRect(this.x, this.y, this.width, this.height)
     }
 
-    updateMovement(level_elements, level_width, level_height){
+    updateMovement(level_elements, level_width, level_height, open_door){
         let blocked_right = false
         let blocked_left = false
         let blocked_top = false
         let blocked_bottom = false
+
+        const cell_width = this.canvas.width / level_width
+        const cell_height = this.canvas.height / level_height
 
         const player_left = this.x
         const player_right = this.x + this.width
@@ -73,13 +78,15 @@ export class Player{
         const player_bottom = this.y + this.height
 
         for (const element of level_elements){
-            const element_width = this.canvas.width / level_width
-            const element_height = this.canvas.height / level_height
+            
 
-            const element_left = (element.location.x - 1) * element_width
-            const element_right = (element.location.x - 1) * element_width + element_width
-            const element_top = (element.location.y - 1) * element_height
-            const element_bottom = (element.location.y - 1) * element_height + element_height
+            const element_width = cell_width
+            const element_height = cell_height * (element.type === "door" ? 2 : 1)
+
+            const element_left = (element.location.x - 1) * cell_width
+            const element_right = element_left + element_width
+            const element_top = (element.location.y - 1) * cell_height
+            const element_bottom = element_top + element_height
 
             if (
                 player_right > element_left &&
@@ -87,6 +94,12 @@ export class Player{
                 player_bottom > element_top &&
                 player_top < element_bottom
             ){
+                if (element.type === "button"){
+                    if (this.interact && this.color === element.player){
+                        open_door(element.door_id, this.color)
+                    }
+                    continue;
+                }
                 const distance_x = (element_left + element_right) / 2 - (player_left + player_right) / 2
                 const distance_y = (element_top + element_bottom) / 2 - (player_top + player_bottom) / 2
 

@@ -5,6 +5,7 @@ export class Level{
         this.level_id = level_id;
         this.canvas = canvas
         this.ctx = ctx;
+        this.elements = []
     }
 
     async init(){
@@ -14,19 +15,69 @@ export class Level{
         this.height = level_data.height
     }
 
+    openDoor(door_id, player_color){
+        const door_exists = this.elements.some((element) =>
+            element.type === "door" &&
+            element.id === door_id &&
+            (!element.player || element.player === player_color)
+        )
+        if (!door_exists){
+            return false
+        }
+
+        this.elements = this.elements.filter((element) =>
+            !(element.type === "door" && element.id === door_id && (!element.player || element.player === player_color))
+        )
+        return true
+    }
+
     draw(){
+        const element_width = this.canvas.width / this.width
+        const element_height = this.canvas.height / this.height
+
         for (const element of this.elements){
-            const element_width = this.canvas.width / this.width
-            const element_height = this.canvas.height / this.height
+            const x = (element.location.x - 1) * element_width
+            const y = (element.location.y - 1) * element_height
+
             switch(element.type){
                 case "floor":
                     this.ctx.fillStyle = "green";
+                    this.ctx.fillRect(x, y, element_width, element_height);
                     break;
                 case "spike":
                     this.ctx.fillStyle = "grey";
+                    this.ctx.fillRect(x, y, element_width, element_height);
+                    break;
+                case "door":
+                    this.#drawDoor(x, y, element_width, element_height, element)
+                    break;
+                case "button":
+                    this.#drawButton(x, y, element_width, element_height, element)
                     break;
             }
-            this.ctx.fillRect((element.location.x - 1) * element_width, (element.location.y - 1) * element_height, element_width, element_height);
         }
+    }
+
+    #drawDoor(x, y, element_width, element_height, element){
+        const door_height = element_height * 2
+        const is_black = element.player === "black"
+        const is_white = element.player === "white"
+
+        this.ctx.fillStyle = is_black ? "#111111" : is_white ? "#f2f2f2" : "#8a5a2b"
+        this.ctx.fillRect(x, y, element_width, door_height)
+    }
+
+    #drawButton(x, y, element_width, element_height, element){
+        const is_black = element.player === "black"
+        const is_white = element.player === "white"
+        const padding = element_width * 0.25
+        const button_x = x + padding
+        const button_y = y + padding
+        const button_width = element_width - padding * 2
+        const button_height = element_height - padding * 2
+
+        this.ctx.fillStyle =is_black ? "#111111" : is_white ? "#f2f2f2" : "#f2d04b"
+        this.ctx.fillRect(button_x, button_y, button_width, button_height)
+
     }
 }

@@ -1,6 +1,8 @@
+const API_BASE_URL = "https://game-project-cnxj.onrender.com"
+
 export const fetchLevelById = async(level_id) => {
     try{
-        const data = await fetch(`https://game-project-cnxj.onrender.com/level/${level_id}`);
+        const data = await fetch(`${API_BASE_URL}/level/${level_id}`);
         const jsonData = await data.json();
 
         if(data.status == 404){
@@ -15,7 +17,7 @@ export const fetchLevelById = async(level_id) => {
 
 export const fetchDialogueById = async(level_id) => {
     try{
-        const data = await fetch(`https://game-project-cnxj.onrender.com/dialogue/${level_id}`);
+        const data = await fetch(`${API_BASE_URL}/dialogue/${level_id}`);
         const jsonData = await data.json();
 
         if(data.status == 404){
@@ -30,7 +32,7 @@ export const fetchDialogueById = async(level_id) => {
 
 export const fetchCutsceneById = async(cutscene_id) => {
     try{
-        const data = await fetch(`https://game-project-cnxj.onrender.com/cutscene/${cutscene_id}`)
+        const data = await fetch(`${API_BASE_URL}/cutscene/${cutscene_id}`)
         const jsonData = await data.json();
 
         if(data.status == 404){

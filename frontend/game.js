@@ -25,7 +25,7 @@ class Game{
             await level.init()
         }
 
-        this.players.push(new Player({left: "KeyA", right: "KeyD", up: "KeyW"},
+        this.players.push(new Player({left: "KeyA", right: "KeyD", up: "KeyW", interact: "KeyE", interactLabel: "E", color: "black"},
             true,
             this.ctx,
             this.canvas,
@@ -33,7 +33,7 @@ class Game{
             this.canvas.height / this.levels[this.currentLevelIndex].height
         ))
 
-        this.players.push(new Player({left: "ArrowLeft", right: "ArrowRight", up: "ArrowUp"},
+        this.players.push(new Player({left: "ArrowLeft", right: "ArrowRight", up: "ArrowUp", interact: "Enter", interactLabel: "ENTER", color: "white"},
             true,
             this.ctx,
             this.canvas,
@@ -56,8 +56,10 @@ class Game{
     }
 
     update(){
+        const level = this.levels[this.currentLevelIndex]
+
         for (const player of this.players){
-            player.updateMovement(this.levels[this.currentLevelIndex].elements, this.levels[this.currentLevelIndex].width, this.levels[this.currentLevelIndex].height)
+            player.updateMovement(level.elements, level.width, level.height, (door_id, player_color) => level.openDoor(door_id, player_color))
         }
     }
 
