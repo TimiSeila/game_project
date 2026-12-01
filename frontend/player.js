@@ -59,11 +59,19 @@ export class Player{
     }
 
     draw(){
+        if (!this.isActive){
+            return;
+        }
         this.ctx.fillStyle = this.color
         this.ctx.fillRect(this.x, this.y, this.width, this.height)
     }
 
-    updateMovement(level_elements, level_width, level_height, open_door){
+    updateMovement(level_elements, level_width, level_height, open_door, toggle_game_state){
+        //if player == false, then skip
+        if (!this.isActive){
+            return;
+        }
+
         let blocked_right = false
         let blocked_left = false
         let blocked_top = false
@@ -78,8 +86,6 @@ export class Player{
         const player_bottom = this.y + this.height
 
         for (const element of level_elements){
-            
-
             const element_width = cell_width
             const element_height = cell_height * (element.type === "door" ? 2 : 1)
 
@@ -97,6 +103,12 @@ export class Player{
                 if (element.type === "button"){
                     if (this.interact && this.color === element.player){
                         open_door(element.door_id, this.color)
+                    }
+                    continue;
+                }
+                if (element.type === "toggle-button"){
+                    if (this.interact){
+                        toggle_game_state()
                     }
                     continue;
                 }
@@ -125,6 +137,7 @@ export class Player{
                     }
                 }
             }
+
         }
 
         this.speedY = 0

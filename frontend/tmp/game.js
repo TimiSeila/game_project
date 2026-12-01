@@ -9,11 +9,11 @@ function startGame() {
 var myGameArea = {
     canvas : document.createElement("canvas"),
     start : function() {
-        this.canvas.width = 890;
-        this.canvas.height = 500;
+        this.canvas.width = 1495;
+        this.canvas.height = 840;
         this.context = this.canvas.getContext("2d");
         document.body.insertBefore(this.canvas, document.body.childNodes[0]);
-        this.interval = setInterval(updateGameArea, 20);
+        this.interval = setInterval(updateGameArea, 5);
         window.addEventListener('keydown', function (e) {
             myGameArea.keys = (myGameArea.keys || []);
 
@@ -49,7 +49,7 @@ function component(width, height, color, x, y) {
     this.height = height;
     this.speedX = 0;
     this.speedY = 0;   
-    this.gravity = 0.06;
+    this.gravity = 0.1;
     this.gravitySpeed = 0; 
     this.x = x;
     this.y = y;
@@ -67,8 +67,8 @@ function component(width, height, color, x, y) {
         this.hitBottom();
 
         // Gravity cap, so the player doesnt fall down instantly
-        if (this.gravitySpeed > 5) {
-            this.gravitySpeed = 5;
+        if (this.gravitySpeed > 8) {
+            this.gravitySpeed = 8;
         }
     }
 
@@ -93,7 +93,7 @@ function updateGameArea() {
     myGamePiece.speedX = 0;
     myGamePiece.speedY = 0;    
     if (myGameArea.keys && myGameArea.keys[37]) {myGamePiece.speedX = -1; }
-    //w (wtf do u mean w)
+    //a
     if (myGameArea.keys && myGameArea.keys[65]) {myGamePiece.speedX = -1; }
 
 
@@ -106,7 +106,7 @@ function updateGameArea() {
     //w
    if (myGameArea.wJustPressed){
         if (myGamePiece.isGrounded){
-            myGamePiece.gravitySpeed = -2; // gives a smol boost to jumping
+            myGamePiece.gravitySpeed = -4; // gives a smol boost to jumping
             myGamePiece.speedY = -2;
             myGamePiece.isGrounded = false;
         }

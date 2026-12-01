@@ -30,6 +30,8 @@ export class Level{
         )
         return true
     }
+    
+
 
     draw(){
         const element_width = this.canvas.width / this.width
@@ -54,6 +56,8 @@ export class Level{
                 case "button":
                     this.#drawButton(x, y, element_width, element_height, element)
                     break;
+                case "toggle-button":
+                    this.#drawToggleButton(x, y, element_width, element_height)
             }
         }
     }
@@ -78,6 +82,16 @@ export class Level{
 
         this.ctx.fillStyle =is_black ? "#111111" : is_white ? "#f2f2f2" : "#f2d04b"
         this.ctx.fillRect(button_x, button_y, button_width, button_height)
+    }
 
+    #drawToggleButton(x, y, element_width, element_height){
+        const padding = element_width * 0.25
+        const button_x = x + padding
+        const button_y = y + padding
+        const button_width = element_width - padding * 2
+        const button_height = element_height - padding * 2
+
+        this.ctx.fillStyle ="grey" 
+        this.ctx.fillRect(button_x, button_y, button_width, button_height)
     }
 }

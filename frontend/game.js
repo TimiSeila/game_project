@@ -10,6 +10,7 @@ class Game{
         this.canvas.height = window.innerHeight
         this.currentLevelIndex = 0
         this.tickSystem = new Tick()
+        this.backgroundColor = "white"
 
         this.levels = [
             new Level(1, this.canvas, this.ctx),
@@ -34,7 +35,7 @@ class Game{
         ))
 
         this.players.push(new Player({left: "ArrowLeft", right: "ArrowRight", up: "ArrowUp", interact: "Enter", interactLabel: "ENTER", color: "white"},
-            true,
+            false,
             this.ctx,
             this.canvas,
             this.canvas.width / this.levels[this.currentLevelIndex].width,
@@ -48,7 +49,8 @@ class Game{
     }
 
     draw(){
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height)
+        this.ctx.fillStyle = this.backgroundColor
+        this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height)
         this.levels[this.currentLevelIndex].draw()
         for (const player of this.players){
             player.draw()
@@ -59,8 +61,24 @@ class Game{
         const level = this.levels[this.currentLevelIndex]
 
         for (const player of this.players){
-            player.updateMovement(level.elements, level.width, level.height, (door_id, player_color) => level.openDoor(door_id, player_color))
+            player.updateMovement(
+                level.elements,
+                level.width,
+                level.height, 
+                (door_id, player_color) => level.openDoor(door_id, player_color), 
+                () => this.toggleGameState()
+            )
         }
+    }
+
+    toggleGameState(){
+        this.backgroundColor = this.backgroundColor === "white" ? "black" : "white"
+
+        for(const player of this.players){
+            player.isActive = !player.isActive
+        }
+        
+        console.log("change state");
     }
 
     async nextLevel(){
