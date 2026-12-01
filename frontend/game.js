@@ -25,7 +25,6 @@ class Game{
             await level.init()
         }
 
-        // player 1 is black, player 2 is white
         this.players.push(new Player({left: "KeyA", right: "KeyD", up: "KeyW", interact: "KeyE", interactLabel: "E", color: "black"},
             true,
             this.ctx,
@@ -41,10 +40,6 @@ class Game{
             this.canvas.width / this.levels[this.currentLevelIndex].width,
             this.canvas.height / this.levels[this.currentLevelIndex].height
         ))
-
-        const spawn_x = this.canvas.width / this.levels[this.currentLevelIndex].width
-        this.players[0].x = 0
-        this.players[1].x = spawn_x
 
         this.tickSystem.onTick(() => {
             this.update()
@@ -62,28 +57,10 @@ class Game{
 
     update(){
         const level = this.levels[this.currentLevelIndex]
-        const nearbyButtons = new Map()
 
         for (const player of this.players){
-            player.updateMovement(level.elements, level.width, level.height)
-            if (player.nearbyButton){
-                nearbyButtons.set(player.nearbyButton, player.controls.interactLabel)
-            }
+            player.updateMovement(level.elements, level.width, level.height, (door_id, player_color) => level.openDoor(door_id, player_color))
         }
-
-        for (const player of this.players){
-            if (!player.interact){
-                continue
-            }
-
-            player.interact = false
-            if (player.nearbyButton){
-                // open the door linked to the button the player is standing on
-                level.openDoor(player.nearbyButton.door_id, player.controls.color)
-            }
-        }
-
-        level.nearbyButtons = nearbyButtons
     }
 
     async nextLevel(){

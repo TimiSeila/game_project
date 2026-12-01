@@ -1,11 +1,5 @@
-const LOCAL_HOSTNAMES = ["localhost", "127.0.0.1", ""]
-
-// Use the local backend while developing, the deployed API everywhere else.
-const API_BASE_URL = window.GAME_API_URL ?? (
-    LOCAL_HOSTNAMES.includes(window.location.hostname)
-        ? "http://localhost:8080"
-        : "https://game-project-cnxj.onrender.com"
-)
+//const API_BASE_URL = "https://game-project-cnxj.onrender.com"
+const API_BASE_URL = "http://localhost:8080"
 
 export const fetchLevelById = async(level_id) => {
     try{
