@@ -17,17 +17,11 @@
 
 The game is a 2D platformer game. Game is played by 2 players, which in turns control the same character with the WASD & Arrow keys correspondingly. Only one player may move the character at a time, which will be decided in intervals. 
 
-# What I added
-
-I added doors and buttons. A door blocks the way until someone presses the button linked to it. Buttons can be locked to a player, so the black player can only use black buttons and the white player only white ones. Level 1 is now a small puzzle built around this.
-
-It's roughly 185 lines of JavaScript across the frontend files, plus the level data in `backend/levels.json`.
-
 # Logic design
 
 ## Doors & Buttons
 
-I added doors and buttons as new element types in `backend/levels.json`. They just sit in the `elements` array like the floors and spikes.
+Element types in `backend/levels.json`. They just sit in the `elements` array like the floors and spikes.
 
 ```json
 {
