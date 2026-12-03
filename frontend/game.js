@@ -53,7 +53,7 @@ class Game{
         this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height)
         this.levels[this.currentLevelIndex].draw()
         for (const player of this.players){
-            player.draw()
+            player.draw(this.tickSystem.currentTick)
         }
     }
 

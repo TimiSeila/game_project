@@ -19,6 +19,31 @@ export class Player{
         this.interact = false
         this.color = controls.color ?? "white" // black or white, used for buttons and doors
 
+        this.idle_frame = new Image()
+        this.running_frames_right = [
+            new Image(),
+            new Image(),
+            new Image(),
+            new Image()
+        ]
+        this.running_frames_left = [
+            new Image(),
+            new Image(),
+            new Image(),
+            new Image()
+        ]
+        this.idle_frame.src = `./contents/images/stickmen/${this.color}.png`
+        this.running_frames_right[0].src = `./contents/images/running_animation/right/${this.color}0.png`
+        this.running_frames_right[1].src = `./contents/images/running_animation/right/${this.color}1.png`
+        this.running_frames_right[2].src = `./contents/images/running_animation/right/${this.color}2.png`
+        this.running_frames_right[3].src = `./contents/images/running_animation/right/${this.color}3.png`
+
+        this.running_frames_left[0].src = `./contents/images/running_animation/left/${this.color}0.png`
+        this.running_frames_left[1].src = `./contents/images/running_animation/left/${this.color}0.png`
+        this.running_frames_left[2].src = `./contents/images/running_animation/left/${this.color}0.png`
+        this.running_frames_left[3].src = `./contents/images/running_animation/left/${this.color}0.png`
+        this.current_frame_index = 0
+
         this.#addKeyboardListeners()
     }
 
@@ -58,12 +83,36 @@ export class Player{
         })
     }
 
-    draw(){
+    draw(tick){
         if (!this.isActive){
             return;
         }
-        this.ctx.fillStyle = this.color
-        this.ctx.fillRect(this.x, this.y, this.width, this.height)
+
+        if(this.speedX > 0){
+            if (tick % 8 == 0){
+                if (this.current_frame_index === this.running_frames_right.length - 1){
+                    this.current_frame_index = 0
+                }else{
+                    this.current_frame_index++
+                }
+            }
+            this.ctx.drawImage(this.running_frames_right[this.current_frame_index], this.x, this.y, this.width, this.height)
+        }
+
+        if(this.speedX < 0) {
+             if (tick % 8 == 0){
+                if (this.current_frame_index === this.running_frames_left.length - 1){
+                    this.current_frame_index = 0
+                }else{
+                    this.current_frame_index++
+                }
+            }
+            this.ctx.drawImage(this.running_frames_left[this.current_frame_index], this.x, this.y, this.width, this.height)
+        }
+
+        if(this.speedX === 0){
+            this.ctx.drawImage(this.idle_frame, this.x, this.y, this.width, this.height)
+        }
     }
 
     updateMovement(level_elements, level_width, level_height, open_door, toggle_game_state){
