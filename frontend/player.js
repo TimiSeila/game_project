@@ -39,9 +39,9 @@ export class Player{
         this.running_frames_right[3].src = `./contents/images/running_animation/right/${this.color}3.png`
 
         this.running_frames_left[0].src = `./contents/images/running_animation/left/${this.color}0.png`
-        this.running_frames_left[1].src = `./contents/images/running_animation/left/${this.color}0.png`
-        this.running_frames_left[2].src = `./contents/images/running_animation/left/${this.color}0.png`
-        this.running_frames_left[3].src = `./contents/images/running_animation/left/${this.color}0.png`
+        this.running_frames_left[1].src = `./contents/images/running_animation/left/${this.color}1.png`
+        this.running_frames_left[2].src = `./contents/images/running_animation/left/${this.color}2.png`
+        this.running_frames_left[3].src = `./contents/images/running_animation/left/${this.color}3.png`
         this.current_frame_index = 0
 
         this.#addKeyboardListeners()
