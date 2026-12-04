@@ -1,5 +1,5 @@
 export class Player{
-    constructor(controls, isActive, ctx, canvas, width, height){
+    constructor(x, y, controls, isActive, ctx, canvas, width, height){
         this.controls = controls
         this.isActive = isActive
         this.ctx = ctx
@@ -10,8 +10,8 @@ export class Player{
         this.speedY = 0
         this.gravity = 0.5
         this.gravityMultiplier = 0
-        this.x = 0
-        this.y = 0
+        this.x = x
+        this.y = y
         this.left = false
         this.right = false
         this.up = false

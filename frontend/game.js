@@ -31,21 +31,25 @@ class Game{
             await level.init()
         }
 
-        this.players.push(new Player({left: "KeyA", right: "KeyD", up: "KeyW", interact: "KeyE", interactLabel: "E", color: "black"},
-            true,
+        const level = this.levels[this.currentLevelIndex]
+
+        this.players.push(level.player_1.x, level.player_1.y, new Player({left: "KeyA", right: "KeyD", up: "KeyW", interact: "KeyE", interactLabel: "E", color: "black"},
+            level.player_1.starts_active,
             this.ctx,
             this.canvas,
             this.canvas.width / this.levels[this.currentLevelIndex].width,
             this.canvas.height / this.levels[this.currentLevelIndex].height
         ))
 
-        this.players.push(new Player({left: "ArrowLeft", right: "ArrowRight", up: "ArrowUp", interact: "Enter", interactLabel: "ENTER", color: "white"},
-            false,
+        this.players.push(level.player_2.x, level.player_2.y, new Player({left: "ArrowLeft", right: "ArrowRight", up: "ArrowUp", interact: "Enter", interactLabel: "ENTER", color: "white"},
+            level.player_2.starts_active,
             this.ctx,
             this.canvas,
             this.canvas.width / this.levels[this.currentLevelIndex].width,
             this.canvas.height / this.levels[this.currentLevelIndex].height
         ))
+
+        this.backgroundColor = level.background_starting_color
 
         this.tickSystem.onTick(() => {
             this.update()
