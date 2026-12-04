@@ -17,6 +17,9 @@ export class Level{
         this.elements = level_data.elements
         this.width = level_data.width
         this.height = level_data.height
+        this.player_1 = level_data.player_1
+        this.player_2 = level_data.player_2
+        this.background_starting_color = level_data.background_starting_color
     }
 
     openDoor(door_id, player_color){
