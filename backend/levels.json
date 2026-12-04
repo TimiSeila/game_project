@@ -3,6 +3,17 @@
         "level_id": "1",
         "width": 32,
         "height": 18,
+        "player_1": {
+            "x": 1,
+            "y": 15,
+            "starts_active": true
+        },
+        "player_2": {
+            "x": 1,
+            "y": 6,
+            "starts_active": false
+        },
+        "background_starting_color": "white",
         "elements": [
             {
                 "type": "floor",
@@ -472,6 +483,17 @@
         "level_id": "2",
         "width": 32,
         "height": 18,
+        "player_1": {
+            "x": 1,
+            "y": 15,
+            "starts_active": true
+        },
+        "player_2": {
+            "x": 1,
+            "y": 6,
+            "starts_active": false
+        },
+        "background_starting_color": "white",
         "elements": [
             {
                 "type": "floor",
@@ -1030,7 +1052,7 @@
             },
             {
                 "type": "button",
-                "id": "door_1",
+                "door_id": "door_1",
                 "player": "black",
                 "location": {
                     "x": 31,
@@ -1048,7 +1070,7 @@
             },
             {
                 "type": "button",
-                "id": "door_2",
+                "door_id": "door_2",
                 "player": "white",
                 "location": {
                     "x": 10,
@@ -1076,6 +1098,17 @@
         "level_id": "3",
         "width": 32,
         "height": 18,
+        "player_1": {
+            "x": 1,
+            "y": 1,
+            "starts_active": false
+        },
+        "player_2": {
+            "x": 2,
+            "y": 2,
+            "starts_active": true
+        },
+        "background_starting_color": "white",
         "elements": [
             {
                 "type": "spike",

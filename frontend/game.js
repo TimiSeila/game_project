@@ -13,7 +13,7 @@ class Game{
         this.ctx = this.canvas.getContext("2d")
         this.canvas.width = window.innerHeight * 16 / 9
         this.canvas.height = window.innerHeight
-        this.currentLevelIndex = 0
+        this.currentLevelIndex = 1
         this.tickSystem = new Tick()
         this.backgroundColor = "white"
 
@@ -33,7 +33,7 @@ class Game{
 
         const level = this.levels[this.currentLevelIndex]
 
-        this.players.push(level.player_1.x, level.player_1.y, new Player({left: "KeyA", right: "KeyD", up: "KeyW", interact: "KeyE", interactLabel: "E", color: "black"},
+        this.players.push(new Player(level.player_1.x, level.player_1.y,{left: "KeyA", right: "KeyD", up: "KeyW", interact: "KeyE", interactLabel: "E", color: "black"},
             level.player_1.starts_active,
             this.ctx,
             this.canvas,
@@ -41,7 +41,7 @@ class Game{
             this.canvas.height / this.levels[this.currentLevelIndex].height
         ))
 
-        this.players.push(level.player_2.x, level.player_2.y, new Player({left: "ArrowLeft", right: "ArrowRight", up: "ArrowUp", interact: "Enter", interactLabel: "ENTER", color: "white"},
+        this.players.push(new Player(level.player_2.x, level.player_2.y,{left: "ArrowLeft", right: "ArrowRight", up: "ArrowUp", interact: "Enter", interactLabel: "ENTER", color: "white"},
             level.player_2.starts_active,
             this.ctx,
             this.canvas,
@@ -50,6 +50,7 @@ class Game{
         ))
 
         this.backgroundColor = level.background_starting_color
+        console.log(this.players)
 
         this.tickSystem.onTick(() => {
             this.update()

@@ -10,8 +10,8 @@ export class Player{
         this.speedY = 0
         this.gravity = 0.5
         this.gravityMultiplier = 0
-        this.x = x
-        this.y = y
+        this.x = x * width
+        this.y = y * height
         this.left = false
         this.right = false
         this.up = false
