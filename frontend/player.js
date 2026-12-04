@@ -213,7 +213,7 @@ export class Player{
     #jump(){
         this.isJumping = true
         this.gravityMultiplier = -12
-        this.speedY = -8
+        this.speedY = -8  // Setting a low Y axis value, so that it results in a reasonable looking jump.
         this.gravityMultiplier += this.gravity
         this.y += this.speedY + this.gravityMultiplier;
     }

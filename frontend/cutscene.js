@@ -1,5 +1,6 @@
 import {fetchCutsceneById} from "./api.js"
 
+// Retrieves the "id" param from current url
 const id = new URLSearchParams(window.location.search).get("id");
 
 const data = await fetchCutsceneById(id)
@@ -12,6 +13,7 @@ for (let kuva of data.shots) {
     prompt("Press Enter to continue...");
 }
 */
+// Is the above still needed?
 let current = 0;
 
 function showBackground() {

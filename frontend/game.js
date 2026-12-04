@@ -1,3 +1,8 @@
+/*
+Javascript source file that handles the main game functionality.
+Refer to the README for more info.
+*/
+
 import { Level } from "./level.js"
 import { Player } from "./player.js"
 import { Tick } from "./tick.js"

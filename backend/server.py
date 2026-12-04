@@ -4,6 +4,7 @@ import json
 
 app = Flask(__name__)
 
+# CORS wildcard
 CORS(app, resources={
     r"/*": {"origins": "*"}
 })

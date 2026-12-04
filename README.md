@@ -1,51 +1,38 @@
-# Diastasis
+# Diastais
 
-## Initial Plan =>
-**Timi**: Backend & API ; Work on the backend over the first few days
+# Game idea & Objective
+**WIP**
+- The game idea is a Co-op 2D platformer puzzle game. The players are set to play black and white versions of the same character respectively. For example, a level may have a puzzle only the white character can solve, and during this the black player is unplayable. It is when the white character solves their puzzle that the player state changes and is the black player's turn to solve their respective puzzle to progress through the level. 
 
-**Gabriel**: Frontend ; Working together with xTofuub on the Frontend (Credits, Settings)
+# Main features and functionality
+**WIP**
+- Core features and functionality
+    - 6x player binds => player 1: WAD; player 2: ArrowUp ArrowLeft ArrowRight
+    - Tick System
+    - Simulated Gravity
+    - Player interactive puzzles
+    - A backend that stores level layouts
 
-**xTofuub**: Frontend ; Working together with Gabriel on the Frontend (Main menu, CSS)
+# Team members
+1. SaintHelios
+2. TimiSeila
+3. GabrielAmose
+4. xtofuub
+5. Roopeia
 
-**Saint**: Client-Side JS ; ~~Work on the client-side tick server~~, Implements API usage
+# Technologies used
+1. HTML & Canvas; Rendering player objects & map.
+2. Flask for the backend
+3. CSS for styling
+4. Vanilla JS, handles everything client-side. Also used in API communication with the Flask backend.
+5. Data storage; via JSON hosted on the backend (or rather, render.com)
 
-**Roope**: Map design with Cavas
+# Instructions for running the application
+**This will be updated along the final patch**
 
-
---- 
-# Game Design
-
-The game is a 2D platformer game. Game is played by 2 players, which in turns control the same character with the WASD & Arrow keys correspondingly. Only one player may move the character at a time, which will be decided in intervals. 
-
-# Logic design
-
-## Doors & Buttons
-
-Element types in `backend/levels.json`. They just sit in the `elements` array like the floors and spikes.
-
-```json
-{
-    "type": "door",
-    "id": "door_1",
-    "player": "black",
-    "location": { "x": 12, "y": 16 }
-}
-```
-
-```json
-{
-    "type": "button",
-    "door_id": "door_1",
-    "player": "black",
-    "location": { "x": 8, "y": 15 }
-}
-```
-
-The door is 1 tile wide and 2 tall, `location` is the top tile. The button is 1 tile and its `door_id` has to match the door's `id` or nothing happens. `player` is optional, you can put `"black"` or `"white"` there and then only that player can press the button and open the door.
-
-How it works: `frontend/level.js` draws them and `openDoor()` removes the door from the level. `frontend/player.js` checks if you're standing on a button and stops you from walking through a closed door. `frontend/game.js` listens to the interact keys and calls `openDoor()`.
-
-Level 1 has two of each. Black opens the first door and white opens the second.
-
-P1 is black, WASD + E. P2 is white, arrows + Enter.
-
+# Work division 
+1. TimiSeila; Game & Player class; Player movement & mechanics; API & Backend.
+2. GabrielAmose; Player movement & mechanics; Player state toggling; Landing page HTML & CSS.
+3. SaintHelios; Tick System; Player movement & mechanics; Code documentation; 
+4. Roopeia; Player animations; ?.
+5. xTofuub; HTML & CSS for other pages; Puzzles. 

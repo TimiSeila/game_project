@@ -1,3 +1,7 @@
+/*
+Idk who made this but its cool
+*/
+
 const menuButtons = document.querySelectorAll(".main-menu .menu-button");
 
 menuButtons.forEach((button) => {

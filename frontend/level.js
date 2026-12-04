@@ -1,3 +1,7 @@
+/*
+Javascript source file responsible for handling map rendering
+*/
+
 import { fetchLevelById } from "./api.js"
 
 export class Level{

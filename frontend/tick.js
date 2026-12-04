@@ -1,3 +1,8 @@
+/*
+Javascript source file that handles the game's tick loop
+By @SaintHelios
+*/
+
 'use strict';
 
 export class Tick{
@@ -5,8 +10,7 @@ export class Tick{
         this.tickRate = tickRate;
         this.currentTick = 0;
         this.callbacks = [];
-        this.lastTick = Date.now();
-        this.tickTime = 1000 / this.tickRate;
+        this.tickTime = 1000 / this.tickRate; // Example; 1000 / 64 = 15ms, so the tick() method runs every 15ms
         this.interval = null;
         this.start();
     }
@@ -50,11 +54,6 @@ export class Tick{
         if (this.currentTick + 1 > this.tickRate){
             this.currentTick = 0;
         }
-
-        let timeStamp = Date.now();
-        this.tickLatency = timeStamp - this.lastTick; 
-        this.tickDelta = this.tickLatency / 1000; 
-        this.lastTick = timeStamp;
     }
 
     start(){
@@ -62,6 +61,7 @@ export class Tick{
             return;
         }
 
+        // Runs the tick() method at 15ms intervals
         this.interval = setInterval(() => {
             this.tick();
         }, this.tickTime);
