@@ -10,6 +10,17 @@ export class Level{
         this.canvas = canvas
         this.ctx = ctx;
         this.elements = []
+        this.ground_center_tile = new Image()
+        this.ground_left_tile = new Image()
+        this.ground_right_tile = new Image()
+        this.spike_tile = new Image()
+        this.wall_tile = new Image()
+
+        this.ground_center_tile.src = "./contents/images/tiles/ground_center.png"
+        this.ground_left_tile.src = "./contents/images/tiles/ground_left.png"
+        this.ground_right_tile.src = "./contents/images/tiles/ground_right.png"
+        this.spike_tile.src = "./contents/images/tiles/spike.png"
+        this.wall_tile.src = "./contents/images/tiles/wall.png"
     }
 
     async init(){
@@ -49,13 +60,17 @@ export class Level{
             const y = (element.location.y - 1) * element_height
 
             switch(element.type){
-                case "floor":
-                    this.ctx.fillStyle = "green";
-                    this.ctx.fillRect(x, y, element_width, element_height);
+                case "ground":
+                    this.ctx.drawImage(this.ground_center_tile, x, y, element_width, element_height);
+                    break;
+                case "ground_left":
+                    this.ctx.drawImage(this.ground_left_tile, x, y, element_width, element_height)
+                    break;
+                case "ground_right":
+                    this.ctx.drawImage(this.ground_right_tile, x, y, element_width, element_height)
                     break;
                 case "spike":
-                    this.ctx.fillStyle = "grey";
-                    this.ctx.fillRect(x, y, element_width, element_height);
+                    this.ctx.drawImage(this.spike_tile, x, y, element_width, element_height);
                     break;
                 case "door":
                     this.#drawDoor(x, y, element_width, element_height, element)
