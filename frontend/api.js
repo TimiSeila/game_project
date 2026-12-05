@@ -1,5 +1,4 @@
-//const API_BASE_URL = "https://game-project-cnxj.onrender.com"
-const API_BASE_URL = "http://localhost:8080"
+const API_BASE_URL = "https://game-project-cnxj.onrender.com"
 
 export const fetchLevelById = async(level_id) => {
     try{
