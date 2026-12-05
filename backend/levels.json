@@ -16,7 +16,7 @@
         "background_starting_color": "white",
         "elements": [
             {
-                "type": "floor",
+                "type": "floor_left",
                 "location": {
                     "x": 1,
                     "y": 18
@@ -233,14 +233,14 @@
                 }
             },
             {
-                "type": "floor",
+                "type": "floor_right",
                 "location": {
                     "x": 32,
                     "y": 18
                 }
             },
             {
-                "type": "floor",
+                "type": "floor_left",
                 "location": {
                     "x": 1,
                     "y": 9
@@ -457,7 +457,7 @@
                 }
             },
             {
-                "type": "floor",
+                "type": "floor_right",
                 "location": {
                     "x": 32,
                     "y": 9
@@ -496,7 +496,7 @@
         "background_starting_color": "white",
         "elements": [
             {
-                "type": "floor",
+                "type": "floor_left",
                 "location": {
                     "x": 1,
                     "y": 18
@@ -713,14 +713,14 @@
                 }
             },
             {
-                "type": "floor",
+                "type": "floor_right",
                 "location": {
                     "x": 32,
                     "y": 18
                 }
             },
             {
-                "type": "floor",
+                "type": "floor_left",
                 "location": {
                     "x": 1,
                     "y": 9
@@ -937,7 +937,7 @@
                 }
             },
             {
-                "type": "floor",
+                "type": "floor_right",
                 "location": {
                     "x": 32,
                     "y": 9
@@ -952,7 +952,7 @@
             },
 
             {
-                "type": "floor",
+                "type": "wall",
                 "location": {
                     "x": 18,
                     "y": 1
@@ -960,7 +960,7 @@
                 
             },
             {
-                "type": "floor",
+                "type": "wall",
                 "location": {
                     "x": 18,
                     "y": 2
@@ -968,7 +968,7 @@
                 
             },
             {
-                "type": "floor",
+                "type": "wall",
                 "location": {
                     "x": 18,
                     "y": 3
@@ -976,7 +976,7 @@
                 
             },
             {
-                "type": "floor",
+                "type": "wall",
                 "location": {
                     "x": 18,
                     "y": 4
@@ -984,7 +984,7 @@
                 
             },
             {
-                "type": "floor",
+                "type": "wall",
                 "location": {
                     "x": 18,
                     "y": 5
@@ -992,7 +992,7 @@
                 
             },
             {
-                "type": "floor",
+                "type": "wall",
                 "location": {
                     "x": 18,
                     "y": 6
@@ -1000,42 +1000,42 @@
                 
             },
             {
-                "type": "floor",
+                "type": "wall",
                 "location": {
                     "x": 18,
                     "y": 10
                 }
             },
             {
-                "type": "floor",
+                "type": "wall",
                 "location": {
                     "x": 18,
                     "y": 11
                 }
             },
             {
-                "type": "floor",
+                "type": "wall",
                 "location": {
                     "x": 18,
                     "y": 12
                 }
             },
             {
-                "type": "floor",
+                "type": "wall",
                 "location": {
                     "x": 18,
                     "y": 13
                 }
             },
             {
-                "type": "floor",
+                "type": "wall",
                 "location": {
                     "x": 18,
                     "y": 14
                 }
             },
             {
-                "type": "floor",
+                "type": "wall",
                 "location": {
                     "x": 18,
                     "y": 15

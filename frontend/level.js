@@ -60,14 +60,17 @@ export class Level{
             const y = (element.location.y - 1) * element_height
 
             switch(element.type){
-                case "ground":
+                case "floor":
                     this.ctx.drawImage(this.ground_center_tile, x, y, element_width, element_height);
                     break;
-                case "ground_left":
+                case "floor_left":
                     this.ctx.drawImage(this.ground_left_tile, x, y, element_width, element_height)
                     break;
-                case "ground_right":
+                case "floor_right":
                     this.ctx.drawImage(this.ground_right_tile, x, y, element_width, element_height)
+                    break;
+                case "wall":
+                    this.ctx.drawImage(this.wall_tile, x, y, element_width, element_height);
                     break;
                 case "spike":
                     this.ctx.drawImage(this.spike_tile, x, y, element_width, element_height);
