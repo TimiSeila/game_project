@@ -73,7 +73,7 @@ export class Level{
                     this.ctx.drawImage(this.wall_tile, x, y, element_width, element_height)
                     break;
                 case "spike":
-                    this.ctx.drawImage(this.spike_tile, x, y, element_width, element_height);
+                    this.ctx.drawImage(this.spike_tile, x, y+5, element_width, element_height);
                     break;
                 case "door":
                     this.#drawDoor(x, y, element_width, element_height, element)
@@ -104,9 +104,10 @@ export class Level{
         const button_y = y + padding
         const button_width = element_width - padding * 2
         const button_height = element_height - padding * 2
-
+        const button_image = new Image();
+        button_image.src = `contents/images/tiles/button_off_state.png`
         this.ctx.fillStyle =is_black ? "#111111" : is_white ? "#f2f2f2" : "#f2d04b"
-        this.ctx.fillRect(button_x, button_y, button_width, button_height)
+        this.ctx.drawImage(button_image, button_x, button_y + 5, button_width + 10, button_height + 10)
     }
 
     #drawToggleButton(x, y, element_width, element_height){
