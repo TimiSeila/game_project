@@ -13,7 +13,7 @@ class Game{
         this.ctx = this.canvas.getContext("2d")
         this.canvas.width = window.innerHeight * 16 / 9
         this.canvas.height = window.innerHeight
-        this.currentLevelIndex = 1
+        this.currentLevelIndex = 0
         this.tickSystem = new Tick()
         this.backgroundColor = "white"
 

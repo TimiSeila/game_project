@@ -69,6 +69,9 @@ export class Level{
                 case "ground_right":
                     this.ctx.drawImage(this.ground_right_tile, x, y, element_width, element_height)
                     break;
+                case "wall":
+                    this.ctx.drawImage(this.wall_tile, x, y, element_width, element_height)
+                    break;
                 case "spike":
                     this.ctx.drawImage(this.spike_tile, x, y, element_width, element_height);
                     break;
