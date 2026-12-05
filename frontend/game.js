@@ -34,7 +34,6 @@ class Game{
                     right: "KeyD",
                     up: "KeyW",
                     interact: "KeyE",
-                    interactLabel: "E",
                     color: "black"
                 },
                 this.level.player_1.starts_active,
@@ -54,7 +53,6 @@ class Game{
                     right: "ArrowRight",
                     up: "ArrowUp",
                     interact: "Enter",
-                    interactLabel: "ENTER",
                     color: "white"
                 },
                 this.level.player_2.starts_active,
