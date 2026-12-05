@@ -13,44 +13,59 @@ class Game{
         this.ctx = this.canvas.getContext("2d")
         this.canvas.width = window.innerHeight * 16 / 9
         this.canvas.height = window.innerHeight
-        this.currentLevelIndex = 0
         this.tickSystem = new Tick()
         this.backgroundColor = "white"
+        this.url = new URL(window.location.href);
 
-        this.levels = [
-            new Level(1, this.canvas, this.ctx),
-            new Level(2, this.canvas, this.ctx),
-            new Level(3, this.canvas, this.ctx)
-        ]
+        this.level = new Level(this.url.searchParams.get("level_id"), this.canvas, this.ctx),
 
         this.players = []
     }
 
     async init(){
-        for (const level of this.levels){
-            await level.init()
-        }
+        await this.level.init()
 
-        const level = this.levels[this.currentLevelIndex]
+        this.players.push(
+            new Player(
+                this.level.player_1.x,
+                this.level.player_1.y,
+                {
+                    left: "KeyA",
+                    right: "KeyD",
+                    up: "KeyW",
+                    interact: "KeyE",
+                    interactLabel: "E",
+                    color: "black"
+                },
+                this.level.player_1.starts_active,
+                this.ctx,
+                this.canvas,
+                this.canvas.width / this.level.width,
+                this.canvas.height / this.level.height
+            )
+        )
 
-        this.players.push(new Player(level.player_1.x, level.player_1.y,{left: "KeyA", right: "KeyD", up: "KeyW", interact: "KeyE", interactLabel: "E", color: "black"},
-            level.player_1.starts_active,
-            this.ctx,
-            this.canvas,
-            this.canvas.width / this.levels[this.currentLevelIndex].width,
-            this.canvas.height / this.levels[this.currentLevelIndex].height
-        ))
+        this.players.push(
+            new Player(
+                this.level.player_2.x,
+                this.level.player_2.y,
+                {
+                    left: "ArrowLeft",
+                    right: "ArrowRight",
+                    up: "ArrowUp",
+                    interact: "Enter",
+                    interactLabel: "ENTER",
+                    color: "white"
+                },
+                this.level.player_2.starts_active,
+                this.ctx,
+                this.canvas,
+                this.canvas.width / this.level.width,
+                this.canvas.height / this.level.height
+            )
+        )
 
-        this.players.push(new Player(level.player_2.x, level.player_2.y,{left: "ArrowLeft", right: "ArrowRight", up: "ArrowUp", interact: "Enter", interactLabel: "ENTER", color: "white"},
-            level.player_2.starts_active,
-            this.ctx,
-            this.canvas,
-            this.canvas.width / this.levels[this.currentLevelIndex].width,
-            this.canvas.height / this.levels[this.currentLevelIndex].height
-        ))
-
-        this.backgroundColor = level.background_starting_color
-        console.log(this.players)
+        this.backgroundColor = this.level.background_starting_color
 
         this.tickSystem.onTick(() => {
             this.update()
@@ -61,21 +76,19 @@ class Game{
     draw(){
         this.ctx.fillStyle = this.backgroundColor
         this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height)
-        this.levels[this.currentLevelIndex].draw()
+        this.level.draw()
         for (const player of this.players){
             player.draw(this.tickSystem.currentTick)
         }
     }
 
     update(){
-        const level = this.levels[this.currentLevelIndex]
-
         for (const player of this.players){
             player.updateMovement(
-                level.elements,
-                level.width,
-                level.height, 
-                (door_id, player_color) => level.openDoor(door_id, player_color), 
+                this.level.elements,
+                this.level.width,
+                this.level.height, 
+                (door_id, player_color) => this.level.openDoor(door_id, player_color), 
                 () => this.toggleGameState()
             )
         }
@@ -87,12 +100,12 @@ class Game{
         for(const player of this.players){
             player.isActive = !player.isActive
         }
-        
-        console.log("change state");
     }
 
     async nextLevel(){
-        this.currentLevelIndex++;
+        const current_level_id = parseInt(this.url.searchParams.get("level_id"))
+        this.url.searchParams.set("level_id", current_level_id + 1)
+        window.location.href = this.url;
     }
 }
 
