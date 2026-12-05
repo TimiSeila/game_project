@@ -16,7 +16,7 @@
         "background_starting_color": "white",
         "elements": [
             {
-                "type": "ground",
+                "type": "floor",
                 "location": {
                     "x": 1,
                     "y": 18
@@ -233,14 +233,14 @@
                 }
             },
             {
-                "type": "ground",
+                "type": "floor",
                 "location": {
                     "x": 32,
                     "y": 18
                 }
             },
             {
-                "type": "ground",
+                "type": "floor",
                 "location": {
                     "x": 1,
                     "y": 9
@@ -457,7 +457,7 @@
                 }
             },
             {
-                "type": "ground",
+                "type": "floor",
                 "location": {
                     "x": 32,
                     "y": 9
@@ -538,7 +538,7 @@
         "background_starting_color": "white",
         "elements": [
             {
-                "type": "ground",
+                "type": "floor",
                 "location": {
                     "x": 1,
                     "y": 18
@@ -770,7 +770,7 @@
                 }
             },
             {
-                "type": "ground",
+                "type": "floor",
                 "location": {
                     "x": 32,
                     "y": 18
@@ -780,7 +780,7 @@
 
 
             {
-                "type": "ground",
+                "type": "floor",
                 "location": {
                     "x": 1,
                     "y": 9
@@ -997,7 +997,7 @@
                 }
             },
             {
-                "type": "ground",
+                "type": "floor",
                 "location": {
                     "x": 32,
                     "y": 9
