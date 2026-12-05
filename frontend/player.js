@@ -134,6 +134,13 @@ export class Player{
         const player_top = this.y
         const player_bottom = this.y + this.height
 
+        if (player_left < 0){
+            this.x = 0
+        }
+        if (player_right > this.canvas.width){
+            this.x = this.canvas.width - this.width
+        }
+
         for (const element of level_elements){
             const element_width = cell_width
             const element_height = cell_height * (element.type === "door" ? 2 : 1)
