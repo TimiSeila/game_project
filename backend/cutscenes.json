@@ -3,20 +3,28 @@
         "cutscene_id": "1",
         "shots": [
             {
-                "text": "Oli synkkä syksyinen yö",
-                "image": "./contents/images/cutscene_1/shot_1.jpg"
+                "text": "An explorer stumbles upon a cave and wants to find out what's inside",
+                "image": "./contents/images/cutscene_1/shot_1.png"
             },
             {
-                "text": "Sitten tapahtui jotakin odottamatonta",
-                "image": "./contents/images/cutscene_1/shot_2.jpg"
+                "text": "He enters the cave and finds a shiny looking stone on the ground",
+                "image": "./contents/images/cutscene_1/shot_2.png"
             },
             {
-                "text": "Kunnes hän huomasi olevansa jossakin missä joku muu ei",
-                "image": "./contents/images/cutscene_1/shot_3.jpg"
+                "text": "He tries to pick it up, but he hears a crackling sound from the stone",
+                "image": "./contents/images/cutscene_1/shot_3.png"
             },
             {
-                "text": "Sen pituinen se",
-                "image": "./contents/images/cutscene_1/shot_4.jpg"
+                "text": "The stone EXPLODES!",
+                "image": "./contents/images/cutscene_1/shot_4.png"
+            },
+            {
+                "text": "The explorer feels his body split in two",
+                "image": "./contents/images/cutscene_1/shot_5.png"
+            },
+            {
+                "text": "The explorer looks at his other half with confusion. \"What do i do now?\"",
+                "image": "./contents/images/cutscene_1/shot_6.png"
             }
         ]
     },
@@ -24,16 +32,25 @@
         "cutscene_id": "2",
         "shots": [
             {
-                "text": "Lorem Ipsum",
-                "image": "/image_path.png"
+                "text": "He finds one of the fragments of the stone that split him in two",
+                "image": "./contents/images/cutscene_2/shot_1.png"
             },
             {
-                "text": "Lorem Ipsum",
-                "image": "/image_path.png"
+                "text": "\"If I find the rest of the pieces, I could reconstruct the stone and make my body one\" he thinks to himself",
+                "image": "./contents/images/cutscene_2/shot_2.png"
+            }
+        ]
+    },
+    {
+        "cutscene_id": "3",
+        "shots": [
+            {
+                "text": "He finds another fragment of the stone",
+                "image": "./contents/images/cutscene_3/shot_1.png"
             },
             {
-                "text": "Lorem Ipsum",
-                "image": "/image_path.png"
+                "text": "\"Just one more fragment left\" he sighs with relief",
+                "image": "./contents/images/cutscene_3/shot_2.png"
             }
         ]
     }
