@@ -36,8 +36,15 @@ export class Player{
         ]
 
         this.interact_sprite = new Image()
+        this.interact_pressed_sprite = new Image()
         this.interact_sprite.src = this.controls.interact === "KeyE" ? "./contents/images/tiles/e_button.png" : "./contents/images/tiles/enter.png"
+        this.interact_pressed_sprite.src = this.controls.interact === "KeyE" ? "./contents/images/tiles/e_button_pressed.png" : "./contents/images/tiles/enter_pressed.png"
+        this.interact_sprite_pressed = false
         this.able_to_interact = false
+
+        this.controls_sprite = new Image()
+        this.controls_sprite.src = this.controls.up === "KeyW" ? "./contents/images/tiles/wasd.png" : "./contents/images/tiles/arrows.png"
+        this.controls_sprite_hidden = false
 
         this.idle_frame.src = `./contents/images/stickmen/${this.color}.png`
         this.running_frames_right[0].src = `./contents/images/running_animation/right/${this.color}0.png`
@@ -59,12 +66,15 @@ export class Player{
             switch(e.code){
                 case this.controls.left:
                     this.left = true
+                    this.controls_sprite_hidden = true
                     break;
                 case this.controls.right:
                     this.right = true
+                    this.controls_sprite_hidden = true
                     break;
                 case this.controls.up:
                     this.up = true
+                    this.controls_sprite_hidden = true
                     break;
                 case this.controls.interact:
                     this.interact = true
@@ -121,8 +131,21 @@ export class Player{
             this.ctx.drawImage(this.idle_frame, this.x, this.y, this.width, this.height)
         }
 
-        if (this.able_to_interact){
-            this.ctx.drawImage(this.interact_sprite, this.x, this.y - this.width, this.width, this.width)
+        if(!this.controls_sprite_hidden){
+            this.ctx.drawImage(this.controls_sprite, this.x, this.y - this.width * 1.2, this.width, this.width)
+        }
+
+        if (this.able_to_interact && this.controls_sprite_hidden){
+            if(tick % 32 == 0 && tick !== 0){
+                console.log("changing")
+                this.interact_sprite_pressed = !this.interact_sprite_pressed
+            }
+
+            if(this.interact_sprite_pressed){
+                this.ctx.drawImage(this.interact_pressed_sprite, this.x, this.y - this.width * 1.2, this.width, this.width)
+            }else{
+                this.ctx.drawImage(this.interact_sprite, this.x, this.y - this.width * 1.2, this.width, this.width)
+            }
         }
     }
 
