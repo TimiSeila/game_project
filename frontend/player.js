@@ -115,7 +115,7 @@ export class Player{
         }
     }
 
-    updateMovement(level_elements, level_width, level_height, open_door, toggle_game_state){
+    updateMovement(level_elements, level_width, level_height, open_door, toggle_game_state, finish_level){
         //if player == false, then skip
         if (!this.isActive){
             return;
@@ -167,6 +167,10 @@ export class Player{
                         toggle_game_state()
                     }
                     continue;
+                }
+                if (element.type === "stone_fragment"){
+                    finish_level(this.color)
+                    continue
                 }
                 const distance_x = (element_left + element_right) / 2 - (player_left + player_right) / 2
                 const distance_y = (element_top + element_bottom) / 2 - (player_top + player_bottom) / 2
