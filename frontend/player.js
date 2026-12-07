@@ -34,6 +34,11 @@ export class Player{
             new Image(),
             new Image()
         ]
+
+        this.interact_sprite = new Image()
+        this.interact_sprite.src = this.controls.interact === "KeyE" ? "./contents/images/tiles/e_button.png" : "./contents/images/tiles/enter.png"
+        this.able_to_interact = false
+
         this.idle_frame.src = `./contents/images/stickmen/${this.color}.png`
         this.running_frames_right[0].src = `./contents/images/running_animation/right/${this.color}0.png`
         this.running_frames_right[1].src = `./contents/images/running_animation/right/${this.color}1.png`
@@ -115,13 +120,20 @@ export class Player{
         if(this.speedX === 0){
             this.ctx.drawImage(this.idle_frame, this.x, this.y, this.width, this.height)
         }
+
+        if (this.able_to_interact){
+            this.ctx.drawImage(this.interact_sprite, this.x, this.y - this.width, this.width, this.width)
+        }
     }
+
 
     updateMovement(level_elements, level_width, level_height, open_door, toggle_game_state, on_death, finish_level){
         //if player == false, then skip
         if (!this.isActive){
             return;
         }
+
+        this.able_to_interact = false
 
         let blocked_right = false
         let blocked_left = false
@@ -159,12 +171,14 @@ export class Player{
                 player_top < element_bottom
             ){
                 if (element.type === "button"){
+                    this.able_to_interact = true
                     if (this.interact && this.color === element.player){
                         open_door(element.door_id, this.color)
                     }
                     continue;
                 }
                 if (element.type === "toggle-button"){
+                    this.able_to_interact = true
                     if (this.interact){
                         toggle_game_state()
                     }
@@ -208,8 +222,8 @@ export class Player{
 
         this.speedY = 0
         if(!this.left && !this.right) {this.speedX = 0}
-        if (this.left && !blocked_left) {this.speedX = -4}
-        if (this.right && !blocked_right) {this.speedX = 4}
+        if (this.left && !blocked_left) {this.speedX = -5}
+        if (this.right && !blocked_right) {this.speedX = 5}
 
         this.x += this.speedX / (level_width / 32)
 
