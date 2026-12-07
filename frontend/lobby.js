@@ -51,7 +51,7 @@ const startLoadingGame = () => {
 
         if (i <= 0) {
             countdown_timer.hidden = true
-            window.location.href = "./game.html"
+            window.location.href = "./game.html?level_id=1"
             clearInterval(timer);
         }
     }, 1000);
