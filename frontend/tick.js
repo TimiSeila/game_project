@@ -45,7 +45,7 @@ export class Tick{
     }
 
     tick(){
-        const callbacks = this.callbacks.slice(0);
+        const callbacks = this.callbacks.slice(0); // this is a cheap way of duplicating an array
         callbacks.forEach((callback) => {
             callback();
         });
