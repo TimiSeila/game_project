@@ -15,12 +15,14 @@ export class Level{
         this.ground_right_tile = new Image()
         this.spike_tile = new Image()
         this.wall_tile = new Image()
+        this.toggle = new Image()
 
         this.ground_center_tile.src = "./contents/images/tiles/ground_center.png"
         this.ground_left_tile.src = "./contents/images/tiles/ground_left.png"
         this.ground_right_tile.src = "./contents/images/tiles/ground_right.png"
         this.spike_tile.src = "./contents/images/tiles/spike.png"
         this.wall_tile.src = "./contents/images/tiles/wall.png"
+        this.toggle.src = "./contents/images/tiles/toggle.png"
     }
 
     async init(){
@@ -82,7 +84,7 @@ export class Level{
                     this.#drawButton(x, y, element_width, element_height, element)
                     break;
                 case "toggle-button":
-                    this.#drawToggleButton(x, y, element_width, element_height)
+                    this.ctx.drawImage(this.toggle, x, y, element_width, element_height)
             }
         }
     }
