@@ -2,7 +2,7 @@
 Javascript source file that handles the main game functionality.
 Refer to the README for more info.
 */
-
+import {fetchCutsceneById} from "./api.js"
 import { Level } from "./level.js"
 import { Player } from "./player.js"
 import { Tick } from "./tick.js"
@@ -162,10 +162,40 @@ class Game{
         this.nextLevel()
     }
 
-    nextLevel(){
+    async nextLevel(){
         const current_level_id = parseInt(this.url.searchParams.get("level_id"))
-        this.url.searchParams.set("level_id", current_level_id + 1)
-        window.location.href = this.url;
+        
+        const id = 1/*sitten kun on cutscenejä: current_level_id + 1*/;
+        const data = await fetchCutsceneById(id)
+        
+        const canvas = document.getElementById("game_canvas");
+        canvas.remove();
+        const h1 = document.createElement("h1");
+        document.body.appendChild(h1);
+        let current = 0;
+
+        function showBackground() {
+            document.body.style.background = `url('${data.shots[current].image}')`;
+        
+            h1.textContent = data.shots[current].text;
+            
+        }
+
+        showBackground();
+        
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                current++;
+
+                if (current < data.shots.length) {
+                    showBackground();
+                } else {
+                    this.url.searchParams.set("level_id", current_level_id + 1);
+                    window.location.href = this.url;
+                }
+            }
+        });
+        
     }
 }
 
