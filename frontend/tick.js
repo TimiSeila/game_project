@@ -9,8 +9,8 @@ export class Tick{
     constructor(tickRate = 64) {
         this.tickRate = tickRate;
         this.currentTick = 0;
-        this.callbacks = [];
-        this.tickTime = 1000 / this.tickRate; // Example; 1000 / 64 = 15ms, so the tick() method runs every 15ms
+        this.callbacks = []; // Stores functions
+        this.tickTime = 1000 / this.tickRate; // Example; 1000 (1000 = 1s) / 64 = 15ms, so the tick() method runs every 15ms
         this.interval = null;
         this.start();
     }
