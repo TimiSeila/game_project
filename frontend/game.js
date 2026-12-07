@@ -88,7 +88,7 @@ class Game{
                 this.level.height, 
                 (door_id, player_color) => this.level.openDoor(door_id, player_color), 
                 () => this.toggleGameState(),
-                (player) => this.respawn(player)
+                (player) => this.respawn(player),
                 () => this.finishLevel()
             )
         }
