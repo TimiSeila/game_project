@@ -31,6 +31,7 @@ class Game{
         this.level = new Level(this.url.searchParams.get("level_id"), this.canvas, this.ctx),
 
         this.players = []
+        this.cutscene_playing = true;
     }
 
     async init(){
@@ -80,6 +81,36 @@ class Game{
             this.update()
             this.draw()
         })
+    }
+
+    async play_cutscene(current_level_id){
+        const id = current_level_id;
+        const data = await fetchCutsceneById(id)
+
+        let current = 0;
+
+        const draw_shot = () => {
+            const image_path = data.shots[current].image
+            const image = new Image()
+            image.onload = () => this.ctx.drawImage(image, 0, 0, this.canvas.width, this.canvas.height)
+            image.src = image_path
+        }
+
+        draw_shot()
+
+        document.addEventListener("keydown", async (event) => {
+            if (event.key === "Enter") {
+                console.log("Prressed")
+                current++;
+
+                if (current < data.shots.length) {
+                    draw_shot()
+                }else{
+                    localStorage.setItem(`cutscene_${current_level_id}_played`, true)
+                    location.reload()
+                }
+            }
+        });
     }
 
     draw(){
@@ -164,40 +195,17 @@ class Game{
 
     async nextLevel(){
         const current_level_id = parseInt(this.url.searchParams.get("level_id"))
-        
-        const id = current_level_id + 1;
-        const data = await fetchCutsceneById(id)
-        
-        const canvas = document.getElementById("game_canvas");
-        canvas.remove();
-        const h1 = document.createElement("h1");
-        document.body.appendChild(h1);
-        let current = 0;
-
-        function showBackground() {
-            document.body.style.background = `url('${data.shots[current].image}')`;
-        
-            h1.textContent = data.shots[current].text;
-            
-        }
-
-        showBackground();
-        
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Enter") {
-                current++;
-
-                if (current < data.shots.length) {
-                    showBackground();
-                } else {
-                    this.url.searchParams.set("level_id", current_level_id + 1);
-                    window.location.href = this.url;
-                }
-            }
-        });
-        
+        this.url.searchParams.set("level_id", current_level_id + 1);
+        window.location.href = this.url;
     }
 }
 
 const game = new Game()
-await game.init()
+
+const url = new URL(window.location.href);
+const current_level_id = parseInt(url.searchParams.get("level_id"))
+if (!localStorage.getItem(`cutscene_${current_level_id}_played`)){
+    await game.play_cutscene(current_level_id)
+}else{
+    await game.init()
+}
