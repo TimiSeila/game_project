@@ -976,6 +976,13 @@
                 }
             },
             {
+                "type": "ground_right",
+                "location": {
+                    "x": 32,
+                    "y": 9
+                }
+            },
+            {
                 "type": "wall",
                 "location": {
                     "x": 18,
@@ -1220,7 +1227,7 @@
     {
         "level_id": "3",
         "width": 64,
-        "height": 32,
+        "height": 36,
         "player_1": {
             "x": 62,
             "y": 11,
@@ -2476,13 +2483,6 @@
                 }
             },
             {
-                "type": "spike",
-                "location": {
-                    "x": 38,
-                    "y": 25
-                }
-            },
-            {
                 "type": "wall",
                 "location": {
                     "x": 54,
@@ -2618,21 +2618,14 @@
             {
                 "type": "wall",
                 "location": {
-                    "x": 37,
-                    "y": 26
-                }
-            },
-            {
-                "type": "wall",
-                "location": {
-                    "x": 37,
+                    "x": 38,
                     "y": 25
                 }
             },
             {
                 "type": "wall",
                 "location": {
-                    "x": 37,
+                    "x": 38,
                     "y": 24
                 }
             },
@@ -2651,9 +2644,16 @@
                 }
             },
             {
-                "type": "ground_left",
+                "type": "ground",
                 "location": {
                     "x": 48,
+                    "y": 23
+                }
+            },
+            {
+                "type": "ground_left",
+                "location": {
+                    "x": 47,
                     "y": 23
                 }
             },
@@ -2678,9 +2678,15 @@
                     "y": 21
                 }
             },
-            
             {
                 "type": "ground_right",
+                "location": {
+                    "x": 38,
+                    "y": 23
+                }
+            },
+            {
+                "type": "ground",
                 "location": {
                     "x": 37,
                     "y": 23
@@ -2718,28 +2724,35 @@
                 "type": "ground_right",
                 "location": {
                     "x": 34,
-                    "y": 20
+                    "y": 21
                 }
             },
             {
                 "type": "ground_left",
                 "location": {
                     "x": 33,
-                    "y": 20
+                    "y": 21
                 }
             },
             {
                 "type": "ground_right",
                 "location": {
+                    "x": 38,
+                    "y": 19
+                }
+            },
+            {
+                "type": "ground",
+                "location": {
                     "x": 37,
-                    "y": 17
+                    "y": 19
                 }
             },
             {
                 "type": "ground_left",
                 "location": {
                     "x": 36,
-                    "y": 17
+                    "y": 19
                 }
             },
             {
@@ -2760,7 +2773,7 @@
                 "type": "toggle-button",
                 "location": {
                     "x": 34,
-                    "y": 22
+                    "y": 20
                 }
             },
             {
