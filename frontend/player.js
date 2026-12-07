@@ -201,11 +201,11 @@ export class Player{
         if (this.left && !blocked_left) {this.speedX = -4}
         if (this.right && !blocked_right) {this.speedX = 4}
 
-        this.x += this.speedX
+        this.x += this.speedX / (level_width / 32)
 
         if(!blocked_bottom){
             this.gravityMultiplier += this.gravity
-            this.y += this.speedY + this.gravityMultiplier;
+            this.y += this.speedY + this.gravityMultiplier / (level_height / 18);
         }else{
             this.gravityMultiplier = 0
         }
