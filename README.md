@@ -13,7 +13,7 @@
     - Player interactive puzzles
     - A backend that stores level layouts
 - Extra:
-    - 1100+ Lines of beautiful JSON. 
+    - 2500+ Lines of beautiful JSON. 
 
 # Team members
 1. SaintHelios
