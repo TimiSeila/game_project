@@ -63,7 +63,11 @@ export class Level{
     
 
 
-    draw(){
+    draw(tick){
+        this.ctx.imageSmoothingEnabled = false;
+        this.ctx.webkitImageSmoothingEnabled = false;
+        this.ctx.mozImageSmoothingEnabled = false;
+
         const element_width = this.canvas.width / this.width
         const element_height = this.canvas.height / this.height
 
@@ -85,7 +89,7 @@ export class Level{
                     this.ctx.drawImage(this.wall_tile, x, y, element_width, element_height)
                     break;
                 case "spike":
-                    this.ctx.drawImage(this.spike_tile, x, y+5, element_width, element_height);
+                    this.ctx.drawImage(this.spike_tile, x, y, element_width, element_height);
                     break;
                 case "door":
                     this.#drawDoor(x, y, element_width, element_height)
@@ -97,7 +101,7 @@ export class Level{
                     this.#drawToggleButton(x, y, element_width, element_height)
                     break;
                 case "stone_fragment":
-                    this.#drawStoneFragment(x, y, element_width, element_height)
+                    this.#drawStoneFragment(x, y, element_width, element_height, tick)
                     break;
             }
         }
@@ -128,10 +132,10 @@ export class Level{
         this.ctx.drawImage(this.toggle, button_x, button_y, button_width, button_height)
     }
 
-    #drawStoneFragment(x, y, element_width, element_height){
-        const padding = element_width * 0.25
+    #drawStoneFragment(x, y, element_width, element_height, tick){
+        const padding = element_width * 0.15
         const stone_fragment_x = x + padding
-        const stone_fragment_y = y + padding
+        const stone_fragment_y = y + padding - Math.sin(tick / 10) * 2
         const stone_fragment_width = element_width - padding * 2
         const stone_fragment_height = element_height - padding * 2
 

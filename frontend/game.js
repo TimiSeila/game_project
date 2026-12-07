@@ -93,7 +93,28 @@ class Game{
         const draw_shot = () => {
             const image_path = data.shots[current].image
             const image = new Image()
-            image.onload = () => this.ctx.drawImage(image, 0, 0, this.canvas.width, this.canvas.height)
+            image.onload = () => {
+                this.ctx.drawImage(image, 0, 0, this.canvas.width, this.canvas.height)
+                const x = this.canvas.width / 2;
+                const y = this.canvas.height * 0.9
+                const font_size = this.canvas.width / 50
+                this.ctx.font = `${font_size}px Cinzel`
+                this.ctx.textAlign = "center";
+                this.ctx.textBaseline = "middle";
+
+                const text_size = this.ctx.measureText(data.shots[current].text)
+                const bg_width = text_size.width + 50
+                const bg_height = 50 + 50
+
+                this.ctx.fillStyle = "grey"
+                this.ctx.beginPath()
+                this.ctx.roundRect(x - bg_width / 2, y - bg_height / 2, bg_width, bg_height, 24, 10)
+                this.ctx.fill()
+
+                this.ctx.fillStyle = "white"
+                this.ctx.beginPath()
+                this.ctx.fillText(data.shots[current].text, this.canvas.width / 2, this.canvas.height * 0.9)
+            }
             image.src = image_path
         }
 
@@ -135,7 +156,7 @@ class Game{
             this.#paintBackground(current, 1)
         }
 
-        this.level.draw()
+        this.level.draw(this.tickSystem.currentTick)
         for (const player of this.players){
             player.draw(this.tickSystem.currentTick)
         }
