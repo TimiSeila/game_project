@@ -39,7 +39,9 @@ const startLoadingGame = () => {
     countdown_timer.style.top = `${window.innerHeight / 2}px`
     countdown_timer.style.fontSize = "20vw"
     countdown_timer.style.transform = "translate(-50%, -50%)";
-    countdown_timer.style.color = "grey"
+    countdown_timer.style.color = "white"
+    countdown_timer.style.webkitTextStroke = "8px black"
+    console.log("wtf")
     document.body.appendChild(countdown_timer)
 
     let i = 3;
