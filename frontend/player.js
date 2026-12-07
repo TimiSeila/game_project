@@ -132,7 +132,7 @@ export class Player{
         }
 
         if(!this.controls_sprite_hidden){
-            this.ctx.drawImage(this.controls_sprite, this.x, this.y - this.width * 1.2, this.width, this.width)
+            this.ctx.drawImage(this.controls_sprite, this.x - this.width, this.y - this.width * 1.2, this.width * 3, this.width)
         }
 
         if (this.able_to_interact && this.controls_sprite_hidden){
@@ -166,10 +166,10 @@ export class Player{
         const cell_width = this.canvas.width / level_width
         const cell_height = this.canvas.height / level_height
 
-        const player_left = this.x
-        const player_right = this.x + this.width
-        const player_top = this.y
-        const player_bottom = this.y + this.height
+        let player_left = this.x
+        let player_right = this.x + this.width
+        let player_top = this.y
+        let player_bottom = this.y + this.height
 
         if (player_left < 0){
             this.x = 0
@@ -230,6 +230,9 @@ export class Player{
                         this.x = element_right
                     }
 
+                    player_left = this.x
+                    player_right = this.x + this.width
+
                 }else{
                     if (distance_y > 0) {
                         blocked_bottom = true
@@ -238,6 +241,8 @@ export class Player{
                         blocked_top = true
                         this.y = element_bottom
                     }
+                    player_top = this.y
+                    player_bottom = this.y + this.height
                 }
             }
 
