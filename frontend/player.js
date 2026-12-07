@@ -12,6 +12,8 @@ export class Player{
         this.gravityMultiplier = 0
         this.x = x * width
         this.y = y * height
+        this.spawn_x = this.x
+        this.spawn_y = this.y
         this.left = false
         this.right = false
         this.up = false
@@ -115,6 +117,7 @@ export class Player{
         }
     }
 
+    updateMovement(level_elements, level_width, level_height, open_door, toggle_game_state, on_death){
     updateMovement(level_elements, level_width, level_height, open_door, toggle_game_state, finish_level){
         //if player == false, then skip
         if (!this.isActive){
@@ -168,6 +171,9 @@ export class Player{
                     }
                     continue;
                 }
+                if (element.type === "spike"){
+                    on_death?.(this)
+                    return
                 if (element.type === "stone_fragment"){
                     finish_level(this.color)
                     continue
@@ -219,6 +225,15 @@ export class Player{
         if (this.gravityMultiplier > 12) {
             this.gravityMultiplier = 12
         }
+    }
+
+    respawn(){
+        this.x = this.spawn_x
+        this.y = this.spawn_y
+        this.speedX = 0
+        this.speedY = 0
+        this.gravityMultiplier = 0
+        this.isJumping = false
     }
 
     #jump(){
