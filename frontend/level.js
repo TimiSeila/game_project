@@ -17,12 +17,17 @@ export class Level{
         this.wall_tile = new Image()
         this.toggle = new Image()
 
+        this.button_tile_off = new Image();
+        this.button_tile_on = new Image();
+        
         this.ground_center_tile.src = "./contents/images/tiles/ground_center.png"
         this.ground_left_tile.src = "./contents/images/tiles/ground_left.png"
         this.ground_right_tile.src = "./contents/images/tiles/ground_right.png"
         this.spike_tile.src = "./contents/images/tiles/spike.png"
         this.wall_tile.src = "./contents/images/tiles/wall.png"
         this.toggle.src = "./contents/images/tiles/toggle.png"
+        this.button_tile_off.src = "./contents/images/tiles/button_off_state.png"
+        this.button_tile_on.src = "./contents/images/tiles/button_on_state.png"
     }
 
     async init(){
@@ -85,6 +90,11 @@ export class Level{
                     break;
                 case "toggle-button":
                     this.ctx.drawImage(this.toggle, x, y, element_width, element_height)
+                    this.#drawToggleButton(x, y, element_width, element_height)
+                    break;
+                case "stone_fragment":
+                    this.#drawStoneFragment(x, y, element_width, element_height)
+                    break;
             }
         }
     }
@@ -98,18 +108,14 @@ export class Level{
         this.ctx.fillRect(x, y, element_width, door_height)
     }
 
-    #drawButton(x, y, element_width, element_height, element){
-        const is_black = element.player === "black"
-        const is_white = element.player === "white"
+    #drawButton(x, y, element_width, element_height){
         const padding = element_width * 0.25
         const button_x = x + padding
         const button_y = y + padding
         const button_width = element_width - padding * 2
         const button_height = element_height - padding * 2
-        const button_image = new Image();
-        button_image.src = `contents/images/tiles/button_off_state.png`
-        this.ctx.fillStyle =is_black ? "#111111" : is_white ? "#f2f2f2" : "#f2d04b"
-        this.ctx.drawImage(button_image, button_x, button_y + 5, button_width + 10, button_height + 10)
+
+        this.ctx.drawImage(this.button_tile_off, button_x, button_y, button_width + 10, button_height + 10)
     }
 
     #drawToggleButton(x, y, element_width, element_height){
@@ -121,5 +127,16 @@ export class Level{
 
         this.ctx.fillStyle ="grey" 
         this.ctx.fillRect(button_x, button_y, button_width, button_height)
+    }
+
+    #drawStoneFragment(x, y, element_width, element_height){
+        const padding = element_width * 0.25
+        const stone_fragment_x = x + padding
+        const stone_fragment_y = y + padding
+        const stone_fragment_width = element_width - padding * 2
+        const stone_fragment_height = element_height - padding * 2
+
+        this.ctx.fillStyle = "blue"
+        this.ctx.fillRect(stone_fragment_x, stone_fragment_y, stone_fragment_width, stone_fragment_height)
     }
 }

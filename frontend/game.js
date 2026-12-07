@@ -89,6 +89,7 @@ class Game{
                 (door_id, player_color) => this.level.openDoor(door_id, player_color), 
                 () => this.toggleGameState(),
                 (player) => this.respawn(player)
+                () => this.finishLevel()
             )
         }
     }
@@ -105,7 +106,14 @@ class Game{
         }
     }
 
-    async nextLevel(){
+    finishLevel(){
+        for(const player of this.players){
+            player.isActive = false
+        }
+        this.nextLevel()
+    }
+
+    nextLevel(){
         const current_level_id = parseInt(this.url.searchParams.get("level_id"))
         this.url.searchParams.set("level_id", current_level_id + 1)
         window.location.href = this.url;
@@ -114,5 +122,3 @@ class Game{
 
 const game = new Game()
 await game.init()
-
-document.addEventListener("click", async() => await game.nextLevel())
