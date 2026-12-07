@@ -17,6 +17,17 @@ class Game{
         this.backgroundColor = "white"
         this.url = new URL(window.location.href);
 
+        this.background_images = {}
+
+        for (const color of ["white", "black"]){
+            const image = new Image()
+            image.src = `./contents/images/backgrounds/background_${color}.png`
+            this.background_images[color] = image
+        }
+
+        this.previous_background_color = null
+        this.background_fade = 1
+
         this.level = new Level(this.url.searchParams.get("level_id"), this.canvas, this.ctx),
 
         this.players = []
@@ -72,12 +83,43 @@ class Game{
     }
 
     draw(){
-        this.ctx.fillStyle = this.backgroundColor
-        this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height)
+        const current = this.background_images[this.backgroundColor]
+
+        if (this.previous_background_color && this.background_fade < 1){
+            const previous = this.background_images[this.previous_background_color]
+            const progress = this.background_fade
+            const eased = progress * progress * (3 - 2 * progress)
+
+            this.#paintBackground(previous, 1)
+            this.#paintBackground(current, eased)
+
+            this.background_fade = Math.min(1, this.background_fade + 0.06)
+
+            if (this.background_fade >= 1){
+                this.previous_background_color = null
+            }
+        }else{
+            this.#paintBackground(current, 1)
+        }
+
         this.level.draw()
         for (const player of this.players){
             player.draw(this.tickSystem.currentTick)
         }
+    }
+
+    #paintBackground(image, alpha){
+        this.ctx.save()
+        this.ctx.globalAlpha = alpha
+
+        if (image && image.complete && image.naturalWidth > 0){
+            this.ctx.drawImage(image, 0, 0, this.canvas.width, this.canvas.height)
+        }else{
+            this.ctx.fillStyle = this.backgroundColor
+            this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height)
+        }
+
+        this.ctx.restore()
     }
 
     update(){
@@ -102,7 +144,11 @@ class Game{
     }
 
     toggleGameState(){
-        this.backgroundColor = this.backgroundColor === "white" ? "black" : "white"
+        const next = this.backgroundColor === "white" ? "black" : "white"
+
+        this.previous_background_color = this.backgroundColor
+        this.background_fade = 0
+        this.backgroundColor = next
 
         for(const player of this.players){
             player.isActive = !player.isActive
