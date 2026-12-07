@@ -16,6 +16,8 @@ export class Level{
         this.spike_tile = new Image()
         this.wall_tile = new Image()
         this.toggle = new Image()
+        this.door_tile = new Image()
+        this.stone_fragment_tile = new Image()
 
         this.button_tile_off = new Image();
         this.button_tile_on = new Image();
@@ -25,9 +27,11 @@ export class Level{
         this.ground_right_tile.src = "./contents/images/tiles/ground_right.png"
         this.spike_tile.src = "./contents/images/tiles/spike.png"
         this.wall_tile.src = "./contents/images/tiles/wall.png"
-        this.toggle.src = "./contents/images/tiles/toggle.png"
         this.button_tile_off.src = "./contents/images/tiles/button_off_state.png"
         this.button_tile_on.src = "./contents/images/tiles/button_on_state.png"
+        this.toggle.src = "./contents/images/tiles/toggle.png"
+        this.door_tile.src = "./contents/images/tiles/door.png"
+        this.stone_fragment_tile.src = "./contents/images/tiles/fragment.png"
     }
 
     async init(){
@@ -83,10 +87,10 @@ export class Level{
                     this.ctx.drawImage(this.spike_tile, x, y+5, element_width, element_height);
                     break;
                 case "door":
-                    this.#drawDoor(x, y, element_width, element_height, element)
+                    this.#drawDoor(x, y, element_width, element_height)
                     break;
                 case "button":
-                    this.#drawButton(x, y, element_width, element_height, element)
+                    this.#drawButton(x, y, element_width, element_height)
                     break;
                 case "toggle-button":
                     this.#drawToggleButton(x, y, element_width, element_height)
@@ -98,13 +102,9 @@ export class Level{
         }
     }
 
-    #drawDoor(x, y, element_width, element_height, element){
+    #drawDoor(x, y, element_width, element_height){
         const door_height = element_height * 2
-        const is_black = element.player === "black"
-        const is_white = element.player === "white"
-
-        this.ctx.fillStyle = is_black ? "#111111" : is_white ? "#f2f2f2" : "#8a5a2b"
-        this.ctx.fillRect(x, y, element_width, door_height)
+        this.ctx.drawImage(this.door_tile, x, y, element_width, door_height)
     }
 
     #drawButton(x, y, element_width, element_height){
@@ -134,7 +134,6 @@ export class Level{
         const stone_fragment_width = element_width - padding * 2
         const stone_fragment_height = element_height - padding * 2
 
-        this.ctx.fillStyle = "blue"
-        this.ctx.fillRect(stone_fragment_x, stone_fragment_y, stone_fragment_width, stone_fragment_height)
+        this.ctx.drawImage(this.stone_fragment_tile, stone_fragment_x, stone_fragment_y, stone_fragment_width, stone_fragment_height)
     }
 }
