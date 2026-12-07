@@ -165,7 +165,7 @@ class Game{
     async nextLevel(){
         const current_level_id = parseInt(this.url.searchParams.get("level_id"))
         
-        const id = 1/*sitten kun on cutscenejä: current_level_id + 1*/;
+        const id = current_level_id + 1;
         const data = await fetchCutsceneById(id)
         
         const canvas = document.getElementById("game_canvas");
