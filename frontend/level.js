@@ -15,12 +15,14 @@ export class Level{
         this.ground_right_tile = new Image()
         this.spike_tile = new Image()
         this.wall_tile = new Image()
-
+        this.button_tile = new Image();
+        
         this.ground_center_tile.src = "./contents/images/tiles/ground_center.png"
         this.ground_left_tile.src = "./contents/images/tiles/ground_left.png"
         this.ground_right_tile.src = "./contents/images/tiles/ground_right.png"
         this.spike_tile.src = "./contents/images/tiles/spike.png"
         this.wall_tile.src = "./contents/images/tiles/wall.png"
+        this.button_tile.src = "./contents/images/tiles/button_off_state.png"
     }
 
     async init(){
@@ -104,10 +106,9 @@ export class Level{
         const button_y = y + padding
         const button_width = element_width - padding * 2
         const button_height = element_height - padding * 2
-        const button_image = new Image();
-        button_image.src = `contents/images/tiles/button_off_state.png`
+
         this.ctx.fillStyle =is_black ? "#111111" : is_white ? "#f2f2f2" : "#f2d04b"
-        this.ctx.drawImage(button_image, button_x, button_y + 5, button_width + 10, button_height + 10)
+        this.ctx.drawImage(this.button_tile, button_x, button_y, button_width + 10, button_height + 10)
     }
 
     #drawToggleButton(x, y, element_width, element_height){
