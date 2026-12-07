@@ -466,13 +466,6 @@
             {
                 "type": "spike",
                 "location": {
-                    "x": 15,
-                    "y": 17
-                }
-            },
-            {
-                "type": "spike",
-                "location": {
                     "x": 16,
                     "y": 17
                 }
@@ -480,21 +473,7 @@
             {
                 "type": "spike",
                 "location": {
-                    "x": 8,
-                    "y": 8
-                }
-            },
-            {
-                "type": "spike",
-                "location": {
                     "x": 9,
-                    "y": 8
-                }
-            },
-            {
-                "type": "spike",
-                "location": {
-                    "x": 24,
                     "y": 8
                 }
             },
