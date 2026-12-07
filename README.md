@@ -13,7 +13,7 @@
     - Player interactive puzzles
     - A backend that stores level layouts
 - Extra:
-    - 2500+ Lines of beautiful JSON. 
+    - 2500+ Lines of beautiful JSON (credits Gabriel)
 
 # Team members
 1. SaintHelios
@@ -33,8 +33,8 @@
 **This will be updated along the final patch**
 
 # Work division 
-1. TimiSeila; Game & Player class; Player movement & mechanics; API & Backend.
+1. TimiSeila; Game & Player class; Player movement & mechanics; API & Backend; Drawing the Cutscenes.
 2. GabrielAmose; Player movement & mechanics; Player state toggling; Landing page HTML & CSS.
-3. SaintHelios; Tick System; Player movement & mechanics; Code documentation; 
-4. Roopeia; Player animations; ?.
-5. xTofuub; HTML & CSS for other pages; Puzzles. 
+3. SaintHelios; Tick System; Player movement & mechanics; ; Sprites & Textures; Code documentation.
+4. Roopeia; Player animations; Cutscene Logic; Emotional support.
+5. xTofuub; HTML & CSS for other pages; Door logic; Sprites & Textures. 

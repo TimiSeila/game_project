@@ -1,7 +1,8 @@
-/*
-Javascript source file that handles the main game functionality.
-Refer to the README for more info.
-*/
+    /*
+    Manages the core game loop, canvas rendering, background transitions,
+    player inputs, and level progression.
+    */
+
 import {fetchCutsceneById} from "./api.js"
 import { Level } from "./level.js"
 import { Player } from "./player.js"
@@ -11,7 +12,7 @@ class Game{
     constructor(){
         this.canvas = document.getElementById("game_canvas")
         this.ctx = this.canvas.getContext("2d")
-        this.canvas.width = window.innerHeight * 16 / 9
+        this.canvas.width = window.innerHeight * 16 / 9 // aspect ratio 16:9
         this.canvas.height = window.innerHeight
         this.tickSystem = new Tick()
         this.backgroundColor = "white"
@@ -116,6 +117,7 @@ class Game{
     draw(){
         const current = this.background_images[this.backgroundColor]
 
+        // smooth fade transitions when the background color changes, maybe could've been in css
         if (this.previous_background_color && this.background_fade < 1){
             const previous = this.background_images[this.previous_background_color]
             const progress = this.background_fade
@@ -174,6 +176,8 @@ class Game{
         location.reload()
     }
 
+
+    // toggles the active background color between white and black
     toggleGameState(){
         const next = this.backgroundColor === "white" ? "black" : "white"
 
@@ -204,6 +208,8 @@ const game = new Game()
 
 const url = new URL(window.location.href);
 const current_level_id = parseInt(url.searchParams.get("level_id"))
+
+// checking browser storage to see if the level's intro cutscene has already been played
 if (!localStorage.getItem(`cutscene_${current_level_id}_played`)){
     await game.play_cutscene(current_level_id)
 }else{

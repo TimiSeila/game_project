@@ -54,6 +54,7 @@ export class Level{
             return false
         }
 
+        // filter out the opened door from the list
         this.elements = this.elements.filter((element) =>
             !(element.type === "door" && element.id === door_id && (!element.player || element.player === player_color))
         )
