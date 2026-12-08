@@ -135,6 +135,31 @@ class Game{
         });
     }
 
+
+    playEndCutscene() {
+        this.cutscene_playing = true
+
+        const redirectToMenu = () => {
+            window.location.href = "./index.html"
+        }
+
+        const onKeyDown = (event) => {
+            if (event.key === "Enter") {
+                document.removeEventListener("keydown", onKeyDown)
+                redirectToMenu()
+            }
+        }
+
+        const image = new Image()
+        image.onload = () => {
+            this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height)
+            this.ctx.drawImage(image, 0, 0, this.canvas.width, this.canvas.height)
+            document.addEventListener("keydown", onKeyDown)
+        }
+        image.src = "./contents/images/cutscene_4/endgame.png"
+    }
+
+
     draw(){
         const current = this.background_images[this.backgroundColor]
 
@@ -231,8 +256,10 @@ const url = new URL(window.location.href);
 const current_level_id = parseInt(url.searchParams.get("level_id"))
 
 // checking browser storage to see if the level's intro cutscene has already been played
-if (!localStorage.getItem(`cutscene_${current_level_id}_played`)){
+if (current_level_id >= 4) {
+    game.playEndCutscene()
+} else if (!localStorage.getItem(`cutscene_${current_level_id}_played`)) {
     await game.play_cutscene(current_level_id)
-}else{
+} else {
     await game.init()
 }
