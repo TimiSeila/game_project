@@ -30,15 +30,15 @@
 5. Data storage; via JSON hosted on the backend (or rather, render.com)
 
 # Instructions for running the application
-**Note that the frontend has hardcoded the backend endpoint hosted on render. If you want to alter something on the backend, you'll have to alter `$API_BASE_URL` in [frontend/api.js].**
-1. Play on [https:/dll.fi]
+**Note that the frontend has hardcoded the backend endpoint hosted on render. If you want to alter something on the backend, you'll have to alter `$API_BASE_URL` in [api.js](frontend/api.js)**
+1. Play on (https://dll.fi)
 
 2. Run it locally:
     1. ```git clone https://github.com/TimiSeila/game_project.git```
     2. ```cd game_project```
     3. ```pip install -r backend/requirements.txt```
     4. ```cd game_project/frontend```
-    5. ```python -m http.server 5500``` and open [http://localhost:5500] (can also use vscode's liveserver)
+    5. ```python -m http.server 5500``` and open (http://localhost:5500) (can also use vscode's liveserver)
 
 # Work division 
 1. TimiSeila; Game & Player class; Player movement & mechanics; API & Backend; Drawing the Cutscenes.
