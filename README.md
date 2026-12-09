@@ -1,17 +1,18 @@
 # Diastais
 
 # Game idea & Objective
-**WIP**
 - The game idea is a Co-op 2D platformer puzzle game. The players are set to play black and white versions of the same character respectively. For example, a level may have a puzzle only the white character can solve, and during this the black player is unplayable. It is when the white character solves their puzzle that the player state changes and is the black player's turn to solve their respective puzzle to progress through the level. 
 
 # Main features and functionality
-**WIP**
-- Core features and functionality
-    - 6x player binds => player 1: WAD; player 2: ArrowUp ArrowLeft ArrowRight
-    - Tick System
-    - Simulated Gravity
+- Core features
+    - 8x player binds => player 1: WAD & E; player 2: ArrowUp, ArrowLeft, ArrowRight, Enter
+    - Player respawn mechanism with location.reload();
+    - 64Hz TickRate = effectively means frames & events are updated 64 times per second
+    - Simulated gravity along the y-axis, when the player is not colliding with the ground, vertical velocity increases each frame (moving downward, since canvas y-coordinates are inverted) capped at 12m/s
     - Player interactive puzzles
     - A backend that stores level layouts
+    - Level Cutscenes
+
 - Extra:
     - 2500+ Lines of beautiful JSON (credits Gabriel)
 
