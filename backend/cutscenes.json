@@ -53,5 +53,34 @@
                 "image": "./contents/images/cutscene_3/shot_2.png"
             }
         ]
+    },
+    {
+        "cutscene_id": "4",
+        "shots": [
+            {
+                "text": "He finds another fragment of the stone",
+                "image": "./contents/images/cutscene_4/shot_1.png"
+            },
+            {
+                "text": "\"Just one more fragment left\" he sighs with relief",
+                "image": "./contents/images/cutscene_4/shot_2.png"
+            },
+            {
+                "text": "shot 3",
+                "image": "./contents/images/cutscene_4/shot_3.png"
+            },
+            {
+                "text": "shot 4",
+                "image": "./contents/images/cutscene_4/shot_4.png"
+            },
+            {
+                "text": "shot 5",
+                "image": "./contents/images/cutscene_4/shot_5.png"
+            },
+            {
+                "text": "shot 6",
+                "image": "./contents/images/cutscene_4/shot_6.png"
+            }
+        ]
     }
 ]
