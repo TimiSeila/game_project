@@ -58,27 +58,27 @@
         "cutscene_id": "4",
         "shots": [
             {
-                "text": "He finds another fragment of the stone",
+                "text": "He finds the last fragment of the stone",
                 "image": "./contents/images/cutscene_4/shot_1.png"
             },
             {
-                "text": "\"Just one more fragment left\" he sighs with relief",
+                "text": "\"Now i can reconstruct the stone\"",
                 "image": "./contents/images/cutscene_4/shot_2.png"
             },
             {
-                "text": "shot 3",
+                "text": "As he begins to reconstruct the stone, the fragments fuse together",
                 "image": "./contents/images/cutscene_4/shot_3.png"
             },
             {
-                "text": "shot 4",
+                "text": "Finally he becomes one",
                 "image": "./contents/images/cutscene_4/shot_4.png"
             },
             {
-                "text": "shot 5",
+                "text": "\"Finally! Maybe I shouldn't explore for a while\"",
                 "image": "./contents/images/cutscene_4/shot_5.png"
             },
             {
-                "text": "shot 6",
+                "text": "\"Instead I should become a Tieto- ja viestintätekniikan insinööri\" he mumbles",
                 "image": "./contents/images/cutscene_4/shot_6.png"
             }
         ]
